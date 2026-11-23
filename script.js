@@ -3392,6 +3392,12 @@
             checkcookie: 'SOCS',
             noframe: true
          }, {
+            seite: 'eur-lex.europa.eu',
+            selectorablehnen: '#cookie-consent-banner a[href="#refuse"]',
+            selectorakzeptieren: '#cookie-consent-banner a[href="#accept"]',
+            checkcookie: '%7B%22cm%22%3Atrue',
+            countdown: 1000
+         }, {
             seite: 'ecb.europa.eu',
             selectorablehnen: '#cookieConsent button.floatRight',
             selectorakzeptieren: '#cookieConsent button.floatLeft',
