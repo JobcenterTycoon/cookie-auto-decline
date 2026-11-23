@@ -4368,6 +4368,11 @@
             selectorablehnen: '#ilab-consent-banner button[data-ilab-consent-action="necessary"]',
             selectorakzeptieren: '#ilab-consent-banner button[data-ilab-consent-action="all"]',
             checkcookie: 'ilab_consent'
+         }, {
+            seite: 'uta-akademie.de',
+            selectorablehnen: '.uta-consent button[data-uta-reject]',
+            selectorakzeptieren: '.uta-consent button[data-uta-accept]',
+            checkcookie: 'uta_consent_v1'
          }];
 
          let cookiebannerstatuslokal;
