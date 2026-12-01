@@ -2282,6 +2282,22 @@
                cookiebannerstatus.anbieter = 'cookie-permission-container';
                ablehnen = cookiepermissioncontainer.querySelector('.cookie-permission-button > button');
                akzeptieren = cookiepermissioncontainer.querySelector('.js-cookie-accept-all-button > button');
+               if (navigator.maxTouchPoints >= 1) {
+                  if (cookieeinstellung === 'ablehnen') {
+                     document.cookie = 'cookie-preference=1;' + nc;
+                     beenden();
+                     window.location.reload();
+                  } else if(cookieeinstellung === 'akzeptieren') {
+                     document.cookie = 'cookie-preference=1;' + nc;
+                     document.cookie = 'youtube-video=1;' + nc;
+                     document.cookie = 'vimeo-video=1;' + nc;
+                     document.cookie = 'wishlist-enabled=1;' + nc;
+                     document.cookie = 'twt-local-storage=1;' + nc;
+                     document.cookie = '_swa_consent_enabled=1;' + nc;
+                     beenden();
+                     window.location.reload();
+                  }
+               }
                if (cookieeinstellung === 'funktional') {
                   document.cookie = 'cookie-preference=1;' + nc;
                   document.cookie = 'youtube-video=1;' + nc;
