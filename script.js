@@ -3443,16 +3443,12 @@
             selectorablehnen: 'div[role="dialog"][aria-label*="ookies"] > div:first-child > div:first-child > div:first-child > div:last-child > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child[role="button"][tabindex]',
             selectorakzeptieren: 'div[role="dialog"][aria-label*="ookies"] > div:first-child > div:first-child > div:first-child > div:last-child > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child > div:last-child > div:last-child > div:only-child > div:only-child > div:last-child[role][data-visualcompletion]'
          }, {
-            seite: 'm.facebook.com',
-            checkstorage: 'wd',
-            selectorablehnen: '[data-testid="cookie-policy-manage-dialog"] [data-cookiebanner="accept_only_essential_button"], div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child[style^="transform:"] > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"][aria-label] -> div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child + div:not([aria-hidden="true"]) > div:only-child > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"][aria-label]',
-            selectorakzeptieren: '[data-testid="cookie-policy-manage-dialog"] [data-cookiebanner="accept_button"], div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child[style^="transform:"] > div:only-child > div:last-child > div:only-child > div:last-child > div[role="button"][aria-label]',
-            noframe: true
-         }, {
             seite: 'facebook.com',
             checkstorage: 'wd',
-            selectorablehnen: 'div[role="dialog"][aria-modal="true"] > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"]:is([aria-label*="cookie" i], [aria-label*="lapukus"]), div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child[style^="transform:"] > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"][aria-label] -> div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child + div:not([aria-hidden="true"]) > div:only-child > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"][aria-label]',
+            selectorablehnen: 'div[role="dialog"][aria-modal="true"] > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"]:is([aria-label*="cookie" i], [aria-label*="lapukus"]), div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child[style^="transform:"] > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"][aria-label]',
             selectorakzeptieren: 'div[role="dialog"][aria-modal="true"] > div:only-child > div:last-child > div:only-child > div:last-child > div[role="button"]:is([aria-label*="cookie" i], [aria-label*="lapukus"]), div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child[style^="transform:"] > div:only-child > div:last-child > div:only-child > div:last-child > div[role="button"][aria-label]',
+            selectormobileablehnen: '[data-testid="cookie-policy-manage-dialog"] [data-cookiebanner="accept_only_essential_button"], div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child[style^="transform:"] > div:only-child > div:last-child > div:only-child > div:first-child > div[role="button"][aria-label]',
+            selectormobileakzeptieren: '[data-testid="cookie-policy-manage-dialog"] [data-cookiebanner="accept_button"], div[role="dialog"][aria-modal="true"] > div:only-child > div:first-child[style^="transform:"] > div:only-child > div:last-child > div:only-child > div:last-child > div[role="button"][aria-label]',
             noframe: true
          }, {
             seite: 'threads.net,threads.com',
