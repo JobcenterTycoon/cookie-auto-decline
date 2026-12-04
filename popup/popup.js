@@ -130,7 +130,7 @@ browser.tabs.query({
       };
       browser.storage.local.onChanged.addListener(statusanzeigen);
 
-      // Addon als ausgeschaltet anzeigen wenn die Domain eine geschütte Mozilla Domain ist.
+      // Addon als ausgeschaltet anzeigen wenn die Domain eine geschützte Mozilla Domain ist.
       let ungültigedomainergebnis = false;
       for (let i = 0; i < ungültigedomains.length; i++) {
          if (ungültigedomains[i].endsWith('.' + domain) || ungültigedomains[i] === domain) {
@@ -230,7 +230,7 @@ browser.storage.local.get("aufdiesenseitendeaktiviert").then(function (a) {
             break;
          }
       }
-      if (seiten.toString().includes(domain) === false && domaingelöscht === false) {
+      if (domaingelöscht === false) {
          main.style.display = 'none';
          schalteranimationsofort(false);
          schaltercheckbox.checked = false;
