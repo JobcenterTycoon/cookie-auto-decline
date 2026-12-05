@@ -273,7 +273,6 @@
          }
       };
 
-
       // Find Cookie Banner
       if (scriptdeaktiviert === false && sessionStorage.getItem('mpowlesu908hxfyw37ghg5ikx90jdzt') !== 'djx0v0odce35xrb2pt5dzbgaj1mud5c' && document.querySelector('body[class="no-js"] > .main-wrapper[role="main"] + script') === null && document.querySelector('html[style="height:100%"] iframe[src^="/_Incapsula_Resource?"]') === null && document.querySelector('link[href="/cdn-cgi/styles/challenges.css"][rel="stylesheet"]') === null && document.querySelector('body > .main-wrapper:first-child + script + script[src^="https://static.cloudflareinsights.com/beacon.min.js/"]:last-child') === null && document.querySelector('body > .main-wrapper > .main-content:only-child > noscript:only-child') === null && document.querySelector('body > script:first-child + #container + .cf-turnstile + div + script:last-child') === null && document.querySelector('body[style="margin:0"] > script[src^="https://ct.captcha-delivery.com/"]') === null && document.querySelector('head > script[src^="/TSPD/"] + noscript:last-child') === null && document.querySelector('body > div:first-child + script[src^="https://mcl.spur.us/d/mcl.js?"] + script:last-child') === null && document.querySelector('body > main > div > script[src^="/.within.website/x/cmd/anubis/static/js/main"]') === null && window.location.hostname !== 'accounts.google.com' && window.location.hostname !== 'challenges.cloudflare.com' && window.location.href.startsWith('https://www.google.com/recaptcha/') !== true && window.location.href.startsWith('https://www.recaptcha.net/recaptcha/') !== true && window.location.href.startsWith('https://w.soundcloud.com/player/?url=http') !== true && window.location.href.startsWith('https://r-login.wordpress.com/remote-login.php') !== true) {
 
@@ -995,79 +994,82 @@
             // didomi.io
             const didomi = document.querySelector('#didomi-host:not([aria-hidden="true"])');
             if (didomi) {
-               let didomieinstellungenignorieren = false;
-               console.log('[Cookie auto decline] Detected: didomi.io');
-               cookiebannerstatus.anbieter = 'didomi.io';
-               nureinklickeinstellungen = true;
-               advancedrun = false;
-               if (domainohnewww === 'wamiz.de' && cookieeinstellung === 'ablehnen') {
-                  cookieeinstellung = 'funktional';
-               }
-               const ablehnenknopf = didomi.querySelector('#didomi-notice-disagree-button, button#ue-disagree-notice-button, .didomi-continue-without-agreeing[role="button"]');
-               if (ablehnenknopf) {
-                  const c = ablehnenknopf;
-                  if (!paybuttons(c)) {
-                     ablehnen = ablehnenknopf;
-                  } else {
-                     didomieinstellungenignorieren = true;
+               const didominotice = didomi.querySelector('#didomi-notice');
+               if (!didominotice || (didominotice && didominotice.checkVisibility())) {
+                  let didomieinstellungenignorieren = false;
+                  console.log('[Cookie auto decline] Detected: didomi.io');
+                  cookiebannerstatus.anbieter = 'didomi.io';
+                  nureinklickeinstellungen = true;
+                  advancedrun = false;
+                  if (domainohnewww === 'wamiz.de' && cookieeinstellung === 'ablehnen') {
+                     cookieeinstellung = 'funktional';
                   }
-               }
-               if (didomieinstellungenignorieren === false && domainohnewww !== 'nicematin.com') {
-                  einstellungen = didomi.querySelector('button#didomi-notice-learn-more-button');
-               }
-               if (bereitsgeklickt === true) {
-                  switchesdelay++;
-                  const boxen = didomi.querySelectorAll('.didomi-consent-popup-container-click-all + .didomi-consent-popup-categories [class]:has(> .didomi-components-accordion)');
-                  for (let i = 0; i < boxen.length; i++) {
-                     const schalterannehmen = boxen[i].querySelector('.didomi-components-radio > button:first-child + button.didomi-components-radio__option--unselected:not([disabled])');
-                     const schalterablehnen = boxen[i].querySelector('.didomi-components-radio > button:first-child.didomi-components-radio__option--unselected:not([disabled])');
-                     const switchess = boxen[i].querySelector('input[type="checkbox"]:not([disabled], :checked)');
-                     if (cookieeinstellung === 'funktional') {
-                        const boxtext = boxen[i].querySelector('span[id^="didomi-purpose-"]');
-                        if (boxtext) {
-                           const b = boxtext;
-                           if (knöpfetextcheck(b) === 'funktionaltext') {
-                              if (switchess) {
-                                 switchess.click();
-                              }
-                              if (schalterannehmen && schalterannehmen.checkVisibility()) {
-                                 schalterannehmen.click();
-                              }
-                           } else {
-                              if (schalterablehnen) {
-                                 if (schalterablehnen.checkVisibility()) {
-                                    schalterablehnen.click();
-                                 } else if (schalterannehmen && schalterannehmen.checkVisibility()) {
+                  const ablehnenknopf = didomi.querySelector('#didomi-notice-disagree-button, button#ue-disagree-notice-button, .didomi-continue-without-agreeing[role="button"]');
+                  if (ablehnenknopf) {
+                     const c = ablehnenknopf;
+                     if (!paybuttons(c)) {
+                        ablehnen = ablehnenknopf;
+                     } else {
+                        didomieinstellungenignorieren = true;
+                     }
+                  }
+                  if (didomieinstellungenignorieren === false && domainohnewww !== 'nicematin.com') {
+                     einstellungen = didomi.querySelector('button#didomi-notice-learn-more-button');
+                  }
+                  if (bereitsgeklickt === true) {
+                     switchesdelay++;
+                     const boxen = didomi.querySelectorAll('.didomi-consent-popup-container-click-all + .didomi-consent-popup-categories [class]:has(> .didomi-components-accordion)');
+                     for (let i = 0; i < boxen.length; i++) {
+                        const schalterannehmen = boxen[i].querySelector('.didomi-components-radio > button:first-child + button.didomi-components-radio__option--unselected:not([disabled])');
+                        const schalterablehnen = boxen[i].querySelector('.didomi-components-radio > button:first-child.didomi-components-radio__option--unselected:not([disabled])');
+                        const switchess = boxen[i].querySelector('input[type="checkbox"]:not([disabled], :checked)');
+                        if (cookieeinstellung === 'funktional') {
+                           const boxtext = boxen[i].querySelector('span[id^="didomi-purpose-"]');
+                           if (boxtext) {
+                              const b = boxtext;
+                              if (knöpfetextcheck(b) === 'funktionaltext') {
+                                 if (switchess) {
+                                    switchess.click();
+                                 }
+                                 if (schalterannehmen && schalterannehmen.checkVisibility()) {
                                     schalterannehmen.click();
+                                 }
+                              } else {
+                                 if (schalterablehnen) {
+                                    if (schalterablehnen.checkVisibility()) {
+                                       schalterablehnen.click();
+                                    } else if (schalterannehmen && schalterannehmen.checkVisibility()) {
+                                       schalterannehmen.click();
+                                    }
                                  }
                               }
                            }
-                        }
-                     } else {
-                        if (schalterablehnen) {
-                           if (schalterablehnen.checkVisibility()) {
-                              schalterablehnen.click();
-                           } else if (schalterannehmen && schalterannehmen.checkVisibility()) {
-                              schalterannehmen.click();
+                        } else {
+                           if (schalterablehnen) {
+                              if (schalterablehnen.checkVisibility()) {
+                                 schalterablehnen.click();
+                              } else if (schalterannehmen && schalterannehmen.checkVisibility()) {
+                                 schalterannehmen.click();
+                              }
                            }
                         }
                      }
-                  }
-               } else {
-                  const akzeptierenselektor = didomi.querySelectorAll('button#didomi-notice-agree-button, button#ue-accept-notice-button');
-                  for (let i = 0; i < akzeptierenselektor.length; i++) {
-                     const c = akzeptierenselektor[i];
-                     if (akzeptierenselektor[i].checkVisibility() && paybuttons(c) !== true) {
-                        akzeptieren = akzeptierenselektor[i];
+                  } else {
+                     const akzeptierenselektor = didomi.querySelectorAll('button#didomi-notice-agree-button, button#ue-accept-notice-button');
+                     for (let i = 0; i < akzeptierenselektor.length; i++) {
+                        const c = akzeptierenselektor[i];
+                        if (akzeptierenselektor[i].checkVisibility() && paybuttons(c) !== true) {
+                           akzeptieren = akzeptierenselektor[i];
+                        }
+                     }
+                     const didomioeffnen = didomi.querySelector('button.didomi-see-more-button');
+                     if (didomioeffnen && didomioeffnen.checkVisibility()) {
+                        didomioeffnen.click();
                      }
                   }
-                  const didomioeffnen = didomi.querySelector('button.didomi-see-more-button');
-                  if (didomioeffnen && didomioeffnen.checkVisibility()) {
-                     didomioeffnen.click();
-                  }
+                  speichern = didomi.querySelector('button#btn-toggle-save:not([disabled])');
+                  klickecookiebutton(ablehnen, speichern, einstellungen, schließen, akzeptieren, nureinklickeinstellungen);
                }
-               speichern = didomi.querySelector('button#btn-toggle-save:not([disabled])');
-               klickecookiebutton(ablehnen, speichern, einstellungen, schließen, akzeptieren, nureinklickeinstellungen);
             }
 
             // quantcast.com
@@ -2287,7 +2289,7 @@
                      document.cookie = 'cookie-preference=1;' + nc;
                      beenden();
                      window.location.reload();
-                  } else if(cookieeinstellung === 'akzeptieren') {
+                  } else if (cookieeinstellung === 'akzeptieren') {
                      document.cookie = 'cookie-preference=1;' + nc;
                      document.cookie = 'youtube-video=1;' + nc;
                      document.cookie = 'vimeo-video=1;' + nc;
