@@ -4142,8 +4142,8 @@
             selectorakzeptieren: '#ccp-overlay button#ccp-accept-all-btn'
          }, {
             seite: 'ing.de',
-            selectorablehnen: 'ing-cc-manager >> ing-dialog-frame > ing-cc-dialog-level0 >> ing-button.cc-l0__button__more',
-            selectorakzeptieren: 'ing-cc-manager >> ing-dialog-frame > ing-cc-dialog-level0 >> ing-button.cc-l0__button__accept',
+            selectorablehnen: 'ing-cc-manager >> ing-dialog ing-cc-dialog-level0 >> ing-button.cc-l0__button__more',
+            selectorakzeptieren: 'ing-cc-manager >> ing-dialog ing-cc-dialog-level0 >> ing-button.cc-l0__button__accept',
             noframe: true
          }, {
             seite: 'ing.nl',
